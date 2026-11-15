@@ -13,7 +13,7 @@ Both come with a light/dark switch and work through Bootstrap 5.3 CSS variables,
 | --- | --- |
 | `_sass/_museum.scss` | museum palette (`--museum-*` variables) and component styles |
 | `_sass/_modern.scss` | modern palette, dark palettes, one-row header, item-page layout |
-| `_includes/head/color-mode.html` | sets light/dark (`data-bs-theme`) and grid/list (`data-view`) before the page is drawn |
+| `_includes/head/color-mode.html` | sets the look (`data-style`), light/dark (`data-bs-theme`) and grid/list (`data-view`) before the page is drawn |
 | `_includes/color-mode-toggle.html` | the light/dark button in the menu |
 | `_includes/museum-header.html` | the top of every page: menu and title banner, in the order of the look |
 | `_includes/museum-nav.html` | the theme's menu bar, a copy of CB-CSV's `collection-nav.html` with the site name (modern) and the switch, without the small-screen logo |
@@ -62,25 +62,10 @@ To remove the theme, undo these edits and the steps above.
 `_includes/head/head.html`, on a new line right after `<meta charset="utf-8">`:
 
 ```liquid
-{% if site.data.theme.color-mode-toggle %}{% include head/color-mode.html %}{% endif %}
+{% include head/color-mode.html %}
 ```
 
-`_layouts/default.html`: put the look on `<html>`, and draw the top of the page with the theme's menu.
-
-Replace the first two lines:
-
-```liquid
-<!doctype html>
-<html lang="en" class="h-100">
-```
-
-with:
-
-```liquid
-{%- assign style = site.data.theme.theme-style | default: "modern" -%}
-<!doctype html>
-<html lang="en" class="h-100" data-style="{{ style }}">
-```
+`_layouts/default.html`: draw the top of the page with the theme's header and menu.
 
 Replace:
 
@@ -95,7 +80,7 @@ with:
     {% include museum-header.html %}
 ```
 
-If your site is not in English, also change `lang="en"` to your language (for example `lang="ja"`). The theme picks its fonts from it.
+If your site is not in English, set `lang: ja` (or your language code) in `_config.yml`, or change `lang="en"` at the top of `_layouts/default.html`. The theme picks its fonts from `<html lang>`.
 
 The menu items still come from `_data/config-nav.csv`, as before.
 If you have changed `_includes/collection-nav.html` yourself, copy `_includes/museum-nav.html` from this gem into your site and make the same change there; the same applies when a newer CollectionBuilder changes its menu.
