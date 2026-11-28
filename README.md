@@ -83,7 +83,8 @@ with:
 If your site is not in English, set `lang: ja` (or your language code) in `_config.yml`, or change `lang="en"` at the top of `_layouts/default.html`. The theme picks its fonts from `<html lang>`.
 
 The menu items still come from `_data/config-nav.csv`, as before.
-If you have changed `_includes/collection-nav.html` yourself, copy `_includes/museum-nav.html` from this gem into your site and make the same change there; the same applies when a newer CollectionBuilder changes its menu.
+To add items to the menu bar after the search box (for example a language switch), create `_includes/museum-nav-extra.html` in your site; the theme's copy of that file is empty. You do not need to copy the whole menu for this.
+If you have made other changes to `_includes/collection-nav.html` yourself, copy `_includes/museum-nav.html` from this gem into your site and make the same change there; the same applies when a newer CollectionBuilder changes its menu.
 
 ## Customize
 
