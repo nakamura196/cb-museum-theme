@@ -7,6 +7,7 @@
     Changes from collection-nav.html:
     - modern look: the site name sits at the left of the bar, and the menu folds into the button below 1200px (xl) instead of 992px (lg)
     - color-mode-toggle: true: the light/dark switch sits after the search box, and the fixed data-bs-theme is left off (otherwise the bar stays light in dark mode)
+    - museum-nav-extra.html: an empty slot after the search box. A site puts its own items there (for example a language switch) by adding a file of the same name to its _includes, without copying this menu
     - the organization logo beside the menu button on small screens (organization-logo-nav) is left out: CB-CSV's bar is black and the logo is usually white, so it cannot be seen on the theme's light bar. The logo stays in the banner and footer
 
 {%- endcomment -%}
@@ -43,6 +44,7 @@
             </ul>
             
             {% include nav-search-lunr.html %}
+            {% include museum-nav-extra.html %}
             {% if site.data.theme.color-mode-toggle %}{% include color-mode-toggle.html %}{% endif %}
             
         </div>
