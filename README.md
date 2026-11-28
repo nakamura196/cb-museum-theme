@@ -111,6 +111,8 @@ Try these in order. The earlier ones keep receiving fixes from the gem.
 
 No font files ship with the theme. Load web fonts with `font-cdn` in `_data/theme.yml`. The comment at the top of `_sass/_museum.scss` has the line for the Latin defaults (Source Serif 4 / Source Sans 3).
 
+For Japanese sites, load Noto Sans and Noto Serif together with Noto Sans JP and Noto Serif JP. The Japanese stacks put the Latin fonts first, because the JP fonts draw the macron of ā, ī and ū off to the right of the letter. The comment in `_sass/_museum.scss` has the `font-cdn` line.
+
 ## License
 
 MIT
