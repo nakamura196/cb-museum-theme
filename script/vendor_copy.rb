@@ -21,7 +21,8 @@
 require "fileutils"
 
 ROOT = File.expand_path("..", __dir__)
-SPEC = Gem::Specification.load(File.join(ROOT, "cb-museum-theme.gemspec"))
+# The gemspec lists its files with Dir[], relative to the current folder: load it from ROOT.
+SPEC = Dir.chdir(ROOT) { Gem::Specification.load("cb-museum-theme.gemspec") }
 VERSION = SPEC.version.to_s
 NOTE = "MUSEUM-THEME.md"
 SLOTS = %w[_includes/museum-nav-extra.html].freeze
