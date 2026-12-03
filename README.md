@@ -17,6 +17,7 @@ Both come with a light/dark switch and work through Bootstrap 5.3 CSS variables,
 | `_includes/color-mode-toggle.html` | the light/dark button in the menu |
 | `_includes/museum-header.html` | the top of every page: menu and title banner, in the order of the look |
 | `_includes/museum-nav.html` | the theme's menu bar, a copy of CB-CSV's `collection-nav.html` with the site name (modern) and the switch, without the small-screen logo |
+| `_includes/museum-nav-extra.html` | an empty slot in the menu bar after the search box, for a site's own items |
 | `_includes/view-mode-toggle.html` | the grid/list layout switch for Browse and Search pages |
 | `_layouts/home-museum.html` | optional home page: large search box, example queries, image grid |
 
@@ -112,6 +113,22 @@ Try these in order. The earlier ones keep receiving fixes from the gem.
 No font files ship with the theme. Load web fonts with `font-cdn` in `_data/theme.yml`. The comment at the top of `_sass/_museum.scss` has the line for the Latin defaults (Source Serif 4 / Source Sans 3).
 
 For Japanese sites, load Noto Sans and Noto Serif together with Noto Sans JP and Noto Serif JP. The Japanese stacks put the Latin fonts first, because the JP fonts draw the macron of ā, ī and ū off to the right of the letter. The comment in `_sass/_museum.scss` has the `font-cdn` line.
+
+## Copies in other repositories
+
+Two repositories use the theme without the gem, by holding a copy of its files:
+
+- [museum-theme_cb-add-on](https://github.com/nakamura196/museum-theme_cb-add-on): the CollectionBuilder add-on (files at the top of the repository)
+- [CB-multilingual](https://github.com/nakamura196/cb-multilingual): the template (files among the site's own `_includes/`, `_layouts/` and `_sass/`; its language switch goes in `_includes/museum-nav-extra.html`)
+
+This gem is the source of truth. Fix the gem, then update each copy from a checkout of this repository:
+
+```sh
+ruby script/vendor_copy.rb ../museum-theme_cb-add-on
+ruby script/vendor_copy.rb ../museum-theme_cb-add-on --check   # exit 1 if the copy differs
+```
+
+The script writes `MUSEUM-THEME.md` (the version and the list of copied files) next to the copy. `_includes/museum-nav-extra.html` is copied only when missing, so a site's own version is kept.
 
 ## License
 
