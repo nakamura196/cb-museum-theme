@@ -1,22 +1,19 @@
 # cb-museum-theme
 
-Two looks for [CollectionBuilder-CSV](https://github.com/CollectionBuilder/collectionbuilder-csv) sites, packaged as a Jekyll theme gem:
+A look for [CollectionBuilder-CSV](https://github.com/CollectionBuilder/collectionbuilder-csv) sites, packaged as a Jekyll theme gem: white and navy, sans-serif headings, and the site name, menu and search on one row.
 
-- **modern**: white and navy, sans-serif headings, the site name, menu and search on one row
-- **museum**: warm paper, serif headings, the title banner above the menu
-
-Both come with a light/dark switch and work through Bootstrap 5.3 CSS variables, so CollectionBuilder's own components follow the palette. The gem only adds files. It does not replace CollectionBuilder's templates.
+It comes with a light/dark switch and work through Bootstrap 5.3 CSS variables, so CollectionBuilder's own components follow the palette. The gem only adds files. It does not replace CollectionBuilder's templates.
 
 ## What the gem contains
 
 | File | What it does |
 | --- | --- |
-| `_sass/_museum.scss` | museum palette (`--museum-*` variables) and component styles |
-| `_sass/_modern.scss` | modern palette, dark palettes, one-row header, item-page layout |
-| `_includes/head/color-mode.html` | sets the look (`data-style`), light/dark (`data-bs-theme`) and grid/list (`data-view`) before the page is drawn |
+| `_sass/_museum.scss` | base styles: components, spacing and the `--museum-*` variables |
+| `_sass/_modern.scss` | the look: palette, dark palette, one-row header, item-page layout |
+| `_includes/head/color-mode.html` | sets the look (`data-style="modern"`), light/dark (`data-bs-theme`) and grid/list (`data-view`) before the page is drawn |
 | `_includes/color-mode-toggle.html` | the light/dark button in the menu |
-| `_includes/museum-header.html` | the top of every page: menu and title banner, in the order of the look |
-| `_includes/museum-nav.html` | the theme's menu bar, a copy of CB-CSV's `collection-nav.html` with the site name (modern) and the switch, without the small-screen logo |
+| `_includes/museum-header.html` | the top of every page: the menu, then the title banner |
+| `_includes/museum-nav.html` | the theme's menu bar, a copy of CB-CSV's `collection-nav.html` with the site name and the switch, without the small-screen logo |
 | `_includes/museum-nav-extra.html` | an empty slot in the menu bar after the search box, for a site's own items |
 | `_includes/view-mode-toggle.html` | the grid/list layout switch for Browse and Search pages |
 | `_layouts/home-museum.html` | optional home page: large search box, example queries, image grid |
@@ -42,10 +39,9 @@ Both come with a light/dark switch and work through Bootstrap 5.3 CSS variables,
    @use "modern";
    ```
 
-4. Choose the look and display options in `_data/theme.yml`:
+4. Choose the display options in `_data/theme.yml`:
 
    ```yaml
-   theme-style: modern       # modern / museum
    color-mode-toggle: true   # light/dark switch; follows the OS setting until a visitor picks one
    view-mode-toggle: true    # grid/list switch on Browse and Search pages (default: true)
    default-view: grid        # initial layout for Browse and Search: grid / list (default: grid)
@@ -92,7 +88,6 @@ If you have made other changes to `_includes/collection-nav.html` yourself, copy
 Try these in order. The earlier ones keep receiving fixes from the gem.
 
 1. **Settings** in `_data/theme.yml`:
-   - `theme-style`: `modern` (default) or `museum`
    - `color-mode-toggle`: `true` or `false` (light/dark switch)
    - `view-mode-toggle`: `true` (default) or `false` (grid/list switch on Browse and Search; mounted automatically by `head/color-mode.html`, or placed manually via `{% include view-mode-toggle.html %}`)
    - `default-view`: `grid` (default) or `list` (initial layout before a visitor chooses one; stored in `localStorage` as `cb-view-mode`)
@@ -113,6 +108,11 @@ Try these in order. The earlier ones keep receiving fixes from the gem.
 No font files ship with the theme. Load web fonts with `font-cdn` in `_data/theme.yml`. The comment at the top of `_sass/_museum.scss` has the line for the Latin defaults (Source Serif 4 / Source Sans 3).
 
 For Japanese sites, load Noto Sans and Noto Serif together with Noto Sans JP and Noto Serif JP. The Japanese stacks put the Latin fonts first, because the JP fonts draw the macron of ā, ī and ū off to the right of the letter. The comment in `_sass/_museum.scss` has the `font-cdn` line.
+
+## Upgrading from 0.1
+
+Version 0.2.0 has one look. The `museum` look (warm paper, serif headings, the title banner above the menu) is gone, and `theme-style` in `_data/theme.yml` is ignored, so you can delete that line.
+Sites that used `theme-style: modern` look the same as before. Sites that used `museum` now get the modern look.
 
 ## Copies in other repositories
 
