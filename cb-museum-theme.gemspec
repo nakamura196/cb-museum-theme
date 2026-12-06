@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "cb-museum-theme"
-  spec.version = "0.2.0"
+  spec.version = "0.2.1"
   spec.authors = ["Satoru Nakamura"]
   spec.summary = "A modern look, with a light/dark switch, for CollectionBuilder sites"
   spec.description = "A Jekyll theme gem for CollectionBuilder-CSV. It adds a modern look " \
