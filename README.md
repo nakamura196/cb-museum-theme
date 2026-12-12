@@ -122,8 +122,8 @@ Version 0.2.1 no longer draws CollectionBuilder's plain title banner (site title
 
 Two repositories use the theme without the gem, by holding a copy of its files:
 
-- [museum-theme_cb-add-on](https://github.com/nakamura196/museum-theme_cb-add-on): the CollectionBuilder add-on (files at the top of the repository)
-- [CB-multilingual](https://github.com/nakamura196/cb-multilingual): the template (files among the site's own `_includes/`, `_layouts/` and `_sass/`; its language switch goes in `_includes/museum-nav-extra.html`)
+- [museum-theme_cb-add-on](https://github.com/CollectionBuilder/museum-theme_cb-add-on): the CollectionBuilder add-on (files at the top of the repository)
+- [CB-multilingual](https://github.com/CollectionBuilder/cb-multilingual): the template (files among the site's own `_includes/`, `_layouts/` and `_sass/`; its language switch goes in `_includes/museum-nav-extra.html`)
 
 This gem is the source of truth. Fix the gem, then update each copy from a checkout of this repository:
 
